@@ -58,3 +58,20 @@ renderStill=function(kind,ep){
  ART.innerHTML+=`<rect width="1080" height="1920" fill="#0d1120" opacity=".55"/>`;
  UI.innerHTML=`<div class="abs" style="top:760px;left:0;right:0;display:flex;justify-content:center"><div style="transform:rotate(-4deg);background:${C.mustard};border:12px solid ${INK};border-radius:70px;padding:10px 80px 34px;font-weight:700;font-size:190px;line-height:1.1;box-shadow:0 22px 0 rgba(0,0,0,.35)">فيديو جديد</div></div>`;
 };
+const _still3=renderStill;
+renderStill=function(kind,ep){
+ if(kind!=='story_counter')return _still3(kind,ep);
+ const ART=document.getElementById('art'),UI=document.getElementById('ui');
+ const pct=Math.max(0.015,ep.money/ep.goal);
+ ART.innerHTML=`<rect width="1080" height="1920" fill="${C.olive}"/>`+burst(0.2,540,700,C.olive2)+person({who:'zyad',x:540,y:2270,scale:1.4,expr:ep.money>0?'happy':'worried',armR:'chin',fx:ep.money>0?'':'sweat'},0.4);
+ UI.innerHTML=`<div class="abs" style="top:200px;left:0;right:0;text-align:center"><span style="display:inline-block;background:${C.cream};color:${INK};border:6px solid ${INK};border-radius:34px;padding:2px 30px 8px;font-weight:700;font-size:40px">دكّانة ستّي · العدّاد</span></div>
+ <div class="abs" style="top:330px;left:0;right:0;text-align:center;color:${C.cream}">
+  <div style="display:flex;justify-content:center">${iconSvg('hourglass',150,2.6,C.mustard)}</div>
+  <div style="font-weight:700;font-size:70px;margin-top:10px">باقي</div>
+  <div style="font-weight:700;font-size:250px;line-height:.95;color:${C.mustard};-webkit-text-stroke:14px ${INK};paint-order:stroke fill">${ep.days}</div>
+  <div style="font-weight:700;font-size:80px">يوم</div></div>
+ <div class="card" style="top:980px;left:70px;right:70px;padding:30px 40px 40px;text-align:center">
+  <div style="display:flex;justify-content:center;align-items:center;gap:16px;font-weight:700;font-size:56px">${iconSvg('coin',80,1.4)}<span>جمعنا ${ep.money.toLocaleString('en')} من ${ep.goal.toLocaleString('en')} دولار</span></div>
+  <div style="margin-top:22px;height:56px;border:6px solid ${INK};border-radius:30px;background:#E9D6B4;overflow:hidden;direction:rtl"><div style="height:100%;width:${pct*100}%;background:${C.tomato}"></div></div>
+ </div>`;
+};
