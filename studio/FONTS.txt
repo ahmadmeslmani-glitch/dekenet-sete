@@ -1,0 +1,1 @@
+Fonts (Dubai) live on the Windows machine at C:\Windows\Fonts and are not stored here.
