@@ -148,3 +148,4 @@ renderStill=function(kind,ep){
  return _still6(kind,ep);
 };
 EP2.results={ep:1,q:'من وين رأس المال؟',opts:['يبيع الموتور','يستدين من عمّو نبيل','يبلّش بالـ150 دولار بس'],votes:[0,2,3],line:'زياد رح يبلّش بلا دين… 👇 الحلقة 2 نزلت'};
+CHARS.jad={bg:'#F49A7E',age:'23 سنة',role:'رفيق زياد',lines:['عندو موتور، وبيوصّل الطلبات.','أوّل واحد وقف حدّ زياد.'],trait:'مهضوم… بس ما بيعرف يقعد محلّو',pose:{expr:'happy',armL:'hips',armR:'wave'}};
