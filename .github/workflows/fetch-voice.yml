@@ -1,0 +1,29 @@
+name: fetch-voice
+on:
+  push:
+    paths: ['jobs/*.url']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download voice files listed in jobs/*.url
+        run: |
+          mkdir -p voice
+          for f in jobs/*.url; do
+            name=$(basename "$f" .url)
+            [ -f "voice/$name.mp3" ] && continue
+            curl -fsSL --retry 3 -o "voice/$name.mp3" "$(head -n1 "$f")"
+            ls -la "voice/$name.mp3"
+          done
+      - name: Commit
+        run: |
+          git config user.name "dekenet-sete-bot"
+          git config user.email "dekenet-sete@users.noreply.github.com"
+          git rm -q --cached jobs/*.url 2>/dev/null || true
+          rm -f jobs/*.url
+          git add -A voice jobs
+          git diff --cached --quiet || (git commit -m "voice files" && git push)
