@@ -1,2 +1,0 @@
-v_plain: OK via gemini-3.8-flash-tts
-v_say: OK via gemini-3.8-flash-tts
